@@ -4,6 +4,8 @@
 
 **Rodrigo A. Gallardo · MIT MAS.863, How to Make Almost Anything · Fall 2025**
 
+![The haptic wristband worn on a forearm, with the white fabric liner, black printed enclosure, and wiring visible.](images/wristband-prototype.webp)
+
 How can a wearable cue tell someone to move left or rotate while their eyes stay on an assembly? This set of five Arduino sketches tests those directions with three vibration motors arranged across the wrist. Each sketch runs one repeating cue. The course project also explored an eight-motor band, a stitched liner, and a printed enclosure. [Illustrated build log and demonstration film](https://fab.cba.mit.edu/classes/863.25/people/RodrigoGallardo/)
 
 ![Exploded axonometric drawing of the wristband, showing the electronics and structural layers above the wrist.](images/wristband-assembly.jpg)

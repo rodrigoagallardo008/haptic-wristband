@@ -41,6 +41,29 @@ Open this six-component outline study in Rhino 8 Grasshopper. Changing the share
 
 The rotation sketches also differ in intensity settings. Clockwise uses steps of 30 with a configured ceiling of 220. Counterclockwise uses steps of 20 with a ceiling of 255. The channel order and timing above come from the archived firmware. The broader course write-up describes a simultaneous array cue. This particular `3_OnArray.ino` cycles through the channels individually.
 
+## How the motors are wired
+
+The XIAO selects one multiplexer channel at a time. Each channel has its own DRV2605L, so the same I²C address, `0x5A`, can reach three different motors. The clockwise sketch selects **7 → 1 → 2** to move the cue from left to middle to right. [Clockwise firmware](firmware/3_Rotate_Clockwise/3_Rotate_Clockwise.ino)
+
+![Signal diagram showing the XIAO feeding the multiplexer at 0x70. Channels 7, 1, and 2 connect to individual DRV2605L drivers for the left, middle, and right motors.](images/haptic-signal-path.svg)
+
+On the linked breakouts, connect XIAO **D4 (SDA)** and **D5 (SCL)** to the multiplexer’s SDA and SCL. For each numbered channel, connect **SD** to the driver’s SDA and **SC** to its SCL. Connect that motor’s two leads to the driver’s **+** and **−** terminals. Use a common ground and 3.3 V I²C logic with the XIAO. [XIAO pinout](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/) · [Multiplexer pinout](https://learn.adafruit.com/adafruit-tca9548a-1-to-8-i2c-multiplexer-breakout/pinouts) · [Driver pinout](https://learn.adafruit.com/adafruit-drv2605-haptic-controller-breakout/pinouts)
+
+## Parts to buy
+
+Use the **three-motor** column to run the five sketches in this repository. The **eight-motor** column covers the electronics for the full course prototype. The linked coin motor is a retail option for the ERM motor type specified by the firmware.
+
+| Part | Three-motor qty. | Eight-motor qty. | Unit price (USD) | Supplier |
+| --- | ---: | ---: | ---: | --- |
+| XIAO ESP32S3 | 1 | 1 | $7.49 | [Seeed Studio · 113991114](https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html) |
+| TCA9548A 8-channel I²C multiplexer breakout | 1 | 1 | $6.95 | [Adafruit · 2717](https://www.adafruit.com/product/2717) |
+| DRV2605L haptic driver breakout | 3 | 8 | $7.95 | [Adafruit · 2305](https://www.adafruit.com/product/2305) |
+| Two-wire ERM coin vibration motor | 3 | 8 | $1.95 | [Adafruit · 1201](https://www.adafruit.com/product/1201) |
+
+**Electronics subtotal** · $44.14 for three motors or $93.64 for eight, using US retail prices checked December 6, 2026. Shipping, tax, power, and fabrication supplies are additional.
+
+For a bench build, gather a USB-C data cable, hookup wire, and headers or connectors. For the wearable, the course build used PLA for the frame, TPU for the flexible ends, stretch polyester-blend fabric, thread and adhesive for the liner, and a 9 V battery with a 5 V step-down regulator for untethered power. [Original build notes and materials list](https://fab.cba.mit.edu/classes/863.25/people/RodrigoGallardo/)
+
 ## Open and run one cue
 
 1. Use the XIAO ESP32S3 board with an eight-channel I²C multiplexer at address `0x70`. Each of the three active channels has its own DRV2605L driver and ERM vibration motor. The sketch comments map 7 to the left, 1 to the middle, and 2 to the right.

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="394" viewBox="0 0 600 394" role="img" aria-labelledby="title desc">
+  <title id="title">Haptic wristband signal routing</title>
+  <desc id="desc">The XIAO ESP32S3 sends I²C data on D4 and clock on D5 to an eight-channel multiplexer at 0x70. Channels 7, 1 and 2 each address a separate DRV2605L at 0x5A. The drivers operate the left, middle and right coin motors.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #172633; text-anchor: middle; }
+    .device { font-size: 19px; font-weight: bold; }
+    .detail { font-size: 15px; }
+    .port { font-family: Consolas, monospace; font-size: 15px; fill: #125e65; }
+    .wire { fill: none; stroke: #197781; stroke-width: 2.3; }
+    .lead { fill: none; stroke: #415064; stroke-width: 1.7; }
+  </style>
+  <rect width="600" height="394" rx="14" fill="#fafbf9"/>
+  <rect x="159" y="16" width="282" height="64" rx="8" fill="#fff" stroke="#778693"/>
+  <text x="300" y="43" class="device">XIAO ESP32S3</text>
+  <text x="300" y="65" class="detail">D4 / SDA · D5 / SCL</text>
+  <path d="M293 80v32m14-32v32" class="wire"/>
+  <text x="343" y="102" class="port">I²C</text>
+  <rect x="29" y="112" width="542" height="61" rx="8" fill="#dfefeb" stroke="#51827e"/>
+  <text x="300" y="138" class="device">TCA9548A multiplexer</text>
+  <text x="300" y="160" class="detail">8 channels · address 0x70</text>
+  <g aria-label="Channel 7, left motor">
+    <path d="M103 173v15m12-15v15m-12 19v16m12-16v16" class="wire"/>
+    <text x="109" y="202" class="port">SD7 / SC7</text>
+    <rect x="31" y="223" width="156" height="59" rx="7" fill="#fff" stroke="#778693"/>
+    <text x="109" y="248" class="device">DRV2605L</text>
+    <text x="109" y="269" class="detail">0x5A</text>
+    <path d="M103 282v33m12-33v33" class="lead"/>
+    <circle cx="109" cy="335" r="21" fill="#e9edef" stroke="#415064" stroke-width="2"/>
+    <circle cx="109" cy="335" r="15" fill="none" stroke="#86949c"/>
+    <circle cx="114" cy="330" r="4" fill="#596c78"/>
+    <text x="109" y="379" class="device">Left motor</text>
+  </g>
+  <g aria-label="Channel 1, middle motor">
+    <path d="M294 173v15m12-15v15m-12 19v16m12-16v16" class="wire"/>
+    <text x="300" y="202" class="port">SD1 / SC1</text>
+    <rect x="222" y="223" width="156" height="59" rx="7" fill="#fff" stroke="#778693"/>
+    <text x="300" y="248" class="device">DRV2605L</text>
+    <text x="300" y="269" class="detail">0x5A</text>
+    <path d="M294 282v33m12-33v33" class="lead"/>
+    <circle cx="300" cy="335" r="21" fill="#e9edef" stroke="#415064" stroke-width="2"/>
+    <circle cx="300" cy="335" r="15" fill="none" stroke="#86949c"/>
+    <circle cx="305" cy="330" r="4" fill="#596c78"/>
+    <text x="300" y="379" class="device">Middle motor</text>
+  </g>
+  <g aria-label="Channel 2, right motor">
+    <path d="M485 173v15m12-15v15m-12 19v16m12-16v16" class="wire"/>
+    <text x="491" y="202" class="port">SD2 / SC2</text>
+    <rect x="413" y="223" width="156" height="59" rx="7" fill="#fff" stroke="#778693"/>
+    <text x="491" y="248" class="device">DRV2605L</text>
+    <text x="491" y="269" class="detail">0x5A</text>
+    <path d="M485 282v33m12-33v33" class="lead"/>
+    <circle cx="491" cy="335" r="21" fill="#e9edef" stroke="#415064" stroke-width="2"/>
+    <circle cx="491" cy="335" r="15" fill="none" stroke="#86949c"/>
+    <circle cx="496" cy="330" r="4" fill="#596c78"/>
+    <text x="491" y="379" class="device">Right motor</text>
+  </g>
+</svg>

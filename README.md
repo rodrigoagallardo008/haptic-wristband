@@ -71,6 +71,20 @@ For a bench build, gather a USB-C data cable, hookup wire, and headers or connec
 3. Open one `.ino` from its matching folder in `firmware/`. Verify and upload that sketch. Open Serial Monitor at **115200 baud**. The firmware waits for Serial, then reports whether it found a driver on each of the three channels.
 4. Read the first cycle against the table above. If a channel reports `DRV2605 NOT found`, check the mux channel, driver connection, and common ground before interpreting the cue.
 
+## Compile a cue from the terminal
+
+With Arduino CLI 1.2.2 installed, run these commands from the repository root. They use the same board core and libraries as the firmware build on GitHub.
+
+~~~sh
+arduino-cli core update-index --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+arduino-cli core install esp32:esp32@3.0.7 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+arduino-cli lib install "Adafruit BusIO@1.16.2"
+arduino-cli lib install --no-deps "Adafruit DRV2605 Library@1.2.4"
+arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32S3 firmware/3_Left
+~~~
+
+The compile step checks the left-cue firmware without a connected board. To feel the cue, upload that sketch to the wired XIAO using the board and port selected in Arduino IDE.
+
 ## Reproducing the release
 
 The five sketches are byte-for-byte copies of the course archive. In this folder, `sha256sum -c SHA256SUMS` verifies their contents. To check a newly recovered source folder, compare the corresponding filenames and hashes before replacing a sketch. Build settings for the archive use Arduino CLI 1.2.2, the ESP32 board core 3.0.7, Adafruit DRV2605 Library 1.2.4, and Adafruit BusIO 1.16.2.

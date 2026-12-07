@@ -84,3 +84,9 @@ Schematic, CAD, and assembly photographs for the wider prototype are documented 
 | [Sleeve cutting pattern (DXF)](fabrication/patterns/sleeve-outline.dxf) | Import at 1:1 in inches. The source drawing declares inch units. Check a known length in your CAD tool before cutting fabric. |
 | [Outline drawing (PDF)](fabrication/patterns/fabric-outline-reference.pdf) | Visual reference from the final project folder. Use the DXF for cutting scale. |
 | [KiCad board and schematic](electronics/pcb/) | Open the project file to inspect the copper layout and the matching circuit schematic. |
+
+## Wristband print meshes
+
+The December 10 fabrication folder contains a paired PLA and TPU export. The two binary STL meshes have been checked for readable triangle records. The build log identifies the rigid frame and housing as PLA and the flexible ends as TPU. Later fit revisions exist, and the exact files used for the photographed wristband are unconfirmed.
+
+[Download the source archive](downloads/wristband-print-meshes.zip)

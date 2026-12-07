@@ -76,3 +76,11 @@ For a bench build, gather a USB-C data cable, hookup wire, and headers or connec
 The five sketches are byte-for-byte copies of the course archive. In this folder, `sha256sum -c SHA256SUMS` verifies their contents. To check a newly recovered source folder, compare the corresponding filenames and hashes before replacing a sketch. Build settings for the archive use Arduino CLI 1.2.2, the ESP32 board core 3.0.7, Adafruit DRV2605 Library 1.2.4, and Adafruit BusIO 1.16.2.
 
 Schematic, CAD, and assembly photographs for the wider prototype are documented in the [course build log](https://fab.cba.mit.edu/classes/863.25/people/RodrigoGallardo/). Physical motor response requires the wired prototype.
+
+## Fabrication files
+
+| File | How to use it |
+| --- | --- |
+| [Sleeve cutting pattern (DXF)](fabrication/patterns/sleeve-outline.dxf) | Import at 1:1 in inches. The source drawing declares inch units. Check a known length in your CAD tool before cutting fabric. |
+| [Outline drawing (PDF)](fabrication/patterns/fabric-outline-reference.pdf) | Visual reference from the final project folder. Use the DXF for cutting scale. |
+| [KiCad board and schematic](electronics/pcb/) | Open the project file to inspect the copper layout and the matching circuit schematic. |

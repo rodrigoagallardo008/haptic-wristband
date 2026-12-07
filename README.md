@@ -1,5 +1,7 @@
 # Modular haptic wristband
 
+[Rodrigo Gallardo’s project index](https://www.rodrigogallardo.com/projects) · [Grasshopper definition](<grasshopper/band%20paramteric%20modle.gh>)
+
 **Rodrigo A. Gallardo · MIT MAS.863, How to Make Almost Anything · Fall 2025**
 
 How can a wearable cue tell someone to move left or rotate while their eyes stay on an assembly? This set of five Arduino sketches tests those directions with three vibration motors arranged across the wrist. Each sketch runs one repeating cue. The course project also explored an eight-motor band, a stitched liner, and a printed enclosure. [Illustrated build log and demonstration film](https://fab.cba.mit.edu/classes/863.25/people/RodrigoGallardo/)
@@ -7,6 +9,23 @@ How can a wearable cue tell someone to move left or rotate while their eyes stay
 ![Exploded axonometric drawing of the wristband, showing the electronics and structural layers above the wrist.](images/wristband-assembly.jpg)
 
 *Exploded assembly drawing by Rodrigo A. Gallardo, reproduced from the project archive.*
+
+## The parametric band outline
+
+Two rectangles share an XY plane and one width slider. Their lengths are independent. The saved widths and lengths are in Rhino model units.
+
+```text
+Rectangle 1    X Size = 3    Y Size = 10
+Rectangle 2    X Size = 3    Y Size = 5
+```
+
+| Component output | Connected input |
+| --- | --- |
+| `XY Plane · Plane` | `Rectangle · Plane` |
+| `Number Slider` | `Rectangle · X Size` |
+| `Number Slider` | `Rectangle · Y Size` |
+
+Open this six-component outline study in Rhino 8 Grasshopper. Changing the shared X slider changes both widths. The firmware below drives the vibration cues.
 
 ## What each sketch plays
 

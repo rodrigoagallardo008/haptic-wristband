@@ -3,11 +3,13 @@ name: Compile wristband firmware
 on:
   push:
     paths:
-      - 'projects/haptic-wristband/**'
+      - 'firmware/**'
+      - 'SHA256SUMS'
       - '.github/workflows/wristband.yml'
   pull_request:
     paths:
-      - 'projects/haptic-wristband/**'
+      - 'firmware/**'
+      - 'SHA256SUMS'
       - '.github/workflows/wristband.yml'
   workflow_dispatch:
 
@@ -18,9 +20,6 @@ jobs:
   compile:
     runs-on: ubuntu-latest
     timeout-minutes: 18
-    defaults:
-      run:
-        working-directory: projects/haptic-wristband
     steps:
       - uses: actions/checkout@v4
       - uses: arduino/setup-arduino-cli@v2

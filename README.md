@@ -1,34 +1,34 @@
-# Design and computation archive
+# Modular haptic wristband
 
-Rodrigo A. Gallardo’s project source archive. The first release collects five Arduino sketches for a wearable haptic interface. Each sketch demonstrates a different cue using the same three motors.
+**Rodrigo A. Gallardo · MIT MAS.863, How to Make Almost Anything · Fall 2025**
 
-**[Open the wristband firmware and build notes](projects/haptic-wristband/)**
+How can a wearable cue tell someone to move left or rotate while their eyes stay on an assembly? This set of five Arduino sketches tests those directions with three vibration motors arranged across the wrist. Each sketch runs one repeating cue. The course project also explored an eight-motor band, a stitched liner, and a printed enclosure. [Illustrated build log and demonstration film](https://fab.cba.mit.edu/classes/863.25/people/RodrigoGallardo/)
 
-## Portfolio index
+![Exploded axonometric drawing of the wristband, showing the electronics and structural layers above the wrist.](images/wristband-assembly.jpg)
 
-The project titles open the illustrated portfolio pages. The first two entries also link to available source code.
+*Exploded assembly drawing by Rodrigo A. Gallardo, reproduced from the project archive.*
 
-| Project | Year | Source code or project focus |
+## What each sketch plays
+
+| Sketch | Motor sequence | Timing in the source |
 | --- | --- | --- |
-| [MIT NASA SUITS](https://www.rodrigogallardo.com/nasa-suits) | 2026 | [LLM evaluator](https://github.com/rodrigoagallardo008/EVA-LLM-Evaluator) · [VLM evaluator](https://github.com/rodrigoagallardo008/EVA-VLM-Evaluator) |
-| [How to Make Almost Anything](https://fab.cba.mit.edu/classes/863.25/people/RodrigoGallardo/) | 2025 | [Haptic wristband firmware and build notes](projects/haptic-wristband/) |
-| [Scene-Aware Urban Design](https://www.rodrigogallardo.com/sceneawareurbandesign) | 2025 | Street photographs, object pairs, and a bench-design case study |
-| [Mediated Interfaces](https://www.rodrigogallardo.com/mediatedinterfaces) | 2023 | Thesis drawings and maps of physical and virtual interfaces in Times Square |
-| [Queuing Theory VR Game](https://www.rodrigogallardo.com/queuing-theory-vr) | 2026 | Four Unity levels for learning how an airport queue behaves |
-| [K67 Phenomenology](https://www.rodrigogallardo.com/reinventingk67) | 2022 | Kiosk models, sensory studies, and VR walkthroughs |
-| [Learning Environments](https://www.rodrigogallardo.com/vrlearningenvironments) | 2023 | Two classroom models compared from the same viewpoints |
-| [Hércules Aqueduct](https://www.rodrigogallardo.com/herculesvr) | 2022 | Three arch heights experienced along a proposed walkway in Querétaro |
-| [Urban Dynamics](https://www.rodrigogallardo.com/urban-dynamics) | 2024 | Skate routes, motion studies, and parametric ramp optimization |
-| [Kinetics of Urban Movement](https://www.rodrigogallardo.com/kinematicsofurbanmovment) | 2026 | Exhibition design, printed ramps, and fabrication files |
-| [Montrose Music Hall](https://www.rodrigogallardo.com/montrose-music-hall) | 2021 | SongSim diagrams, façade rules, and architectural drawings |
-| [Self-Folding Modular Chain Robot](https://www.rodrigogallardo.com/selffoldingmodularchain) | 2025 | Folding paths, joint angles, and a physical chain prototype |
-| [ARAM](https://www.rodrigogallardo.com/aram) | 2022 | Fologram and Grasshopper guidance for hand-held material deposition |
-| [MROBF](https://www.rodrigogallardo.com/mrobf) | 2025 | AR-guided earth formwork and structural optimization |
-| [Sunrising Sculpture](https://www.rodrigogallardo.com/protolab) | 2025 | Grasshopper phyllotaxis, shield placement, and fabrication |
-| [CHRISTUS Stairwell Installation](https://www.rodrigogallardo.com/projects?project=tessellation) | 2023 | Panel layout and installation coordination across fourteen floors |
+| [Left](firmware/3_Left/3_Left.ino) | Two clicks on channel 7 | 80 ms between trigger commands, then 600 ms before the pattern repeats |
+| [Right](firmware/3_Right/3_Right.ino) | Two clicks on channel 2 | Same timing as Left |
+| [Clockwise](firmware/3_Rotate_Clockwise/3_Rotate_Clockwise.ino) | A rising and falling pulse on 7 → 1 → 2 | 40 ms between motors and 300 ms before the next sweep |
+| [Counterclockwise](firmware/3_Rotate_CounterClockwise/3_Rotate_CounterClockwise.ino) | A rising and falling pulse on 2 → 1 → 7 | 20 ms between motors and 160 ms before the next sweep |
+| [On Array](firmware/3_OnArray/3_OnArray.ino) | One click each on 1 → 2 → 7 | 300 ms after each trigger, then another 700 ms before repeating |
 
-## How this archive is maintained
+The rotation sketches also differ in intensity settings. Clockwise uses steps of 30 with a configured ceiling of 220. Counterclockwise uses steps of 20 with a ceiling of 255. The channel order and timing above come from the archived firmware. The broader course write-up describes a simultaneous array cue. This particular `3_OnArray.ino` cycles through the channels individually.
 
-A small release lives in `projects/<project-name>/` with its editable source, one representative output, credits, and instructions for opening or building it. Projects with their own repositories keep their history there and get a link in the index.
+## Open and run one cue
 
-For a revision, compare the selected files with the authoring archive, review the differences, and run the project’s documented check. Commit the source and its updated notes together. The wristband folder includes SHA-256 checksums for identifying the exact archived sketches.
+1. Use the XIAO ESP32S3 board with an eight-channel I²C multiplexer at address `0x70`. Each of the three active channels has its own DRV2605L driver and ERM vibration motor. The sketch comments map 7 to the left, 1 to the middle, and 2 to the right.
+2. In Arduino IDE, install Espressif’s **esp32** board package, select **XIAO_ESP32S3**, and install **Adafruit DRV2605 Library** with its **Adafruit BusIO** dependency. [Board setup](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/) · [Driver library](https://github.com/adafruit/Adafruit_DRV2605_Library)
+3. Open one `.ino` from its matching folder in `firmware/`. Verify and upload that sketch. Open Serial Monitor at **115200 baud**. The firmware waits for Serial, then reports whether it found a driver on each of the three channels.
+4. Read the first cycle against the table above. If a channel reports `DRV2605 NOT found`, check the mux channel, driver connection, and common ground before interpreting the cue.
+
+## Reproducing the release
+
+The five sketches are byte-for-byte copies of the course archive. In this folder, `sha256sum -c SHA256SUMS` verifies their contents. To check a newly recovered source folder, compare the corresponding filenames and hashes before replacing a sketch. Build settings for the archive use Arduino CLI 1.2.2, the ESP32 board core 3.0.7, Adafruit DRV2605 Library 1.2.4, and Adafruit BusIO 1.16.2.
+
+Schematic, CAD, and assembly photographs for the wider prototype are documented in the [course build log](https://fab.cba.mit.edu/classes/863.25/people/RodrigoGallardo/). Physical motor response requires the wired prototype.
